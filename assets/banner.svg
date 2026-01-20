@@ -1,0 +1,474 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f172a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1e293b;stop-opacity:1" />
+    </linearGradient>
+
+    <linearGradient id="quantumGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#06b6d4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+    </linearGradient>
+
+    <linearGradient id="phasorGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#22c55e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:1" />
+    </linearGradient>
+
+    <linearGradient id="classifierGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f59e0b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ef4444;stop-opacity:1" />
+    </linearGradient>
+
+    <!-- Glow filter -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Pulse animation filter -->
+    <filter id="pulse">
+      <feGaussianBlur stdDeviation="2">
+        <animate attributeName="stdDeviation" values="2;4;2" dur="2s" repeatCount="indefinite"/>
+      </feGaussianBlur>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="url(#bgGradient)"/>
+
+  <!-- Grid pattern -->
+  <g opacity="0.1">
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-width="0.5"/>
+    </pattern>
+    <rect width="100%" height="100%" fill="url(#grid)"/>
+  </g>
+
+  <!-- Title -->
+  <text x="500" y="45" text-anchor="middle" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="700">
+    <tspan fill="url(#quantumGradient)">Quantomaly</tspan>
+  </text>
+  <text x="500" y="70" text-anchor="middle" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="14">
+    Partitioned Quantum Neural Network for Smart Grid Anomaly Detection
+  </text>
+
+  <!-- PMU Input Section -->
+  <g transform="translate(40, 110)">
+    <text x="40" y="-10" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">PMU Data</text>
+
+    <!-- PMU boxes with pulsing animation -->
+    <g>
+      <rect x="5" y="0" width="70" height="45" rx="4" fill="#1e3a5f" stroke="#22c55e" stroke-width="1.5">
+        <animate attributeName="opacity" values="0.8;1;0.8" dur="3s" repeatCount="indefinite"/>
+      </rect>
+      <text x="40" y="18" fill="#22c55e" font-family="monospace" font-size="9" text-anchor="middle">V: 1.0 ∠ 0°</text>
+      <text x="40" y="30" fill="#06b6d4" font-family="monospace" font-size="9" text-anchor="middle">I: 0.8 ∠-30°</text>
+      <text x="40" y="40" fill="#94a3b8" font-family="monospace" font-size="8" text-anchor="middle">PMU 1</text>
+    </g>
+
+    <g transform="translate(0, 55)">
+      <rect x="5" y="0" width="70" height="45" rx="4" fill="#1e3a5f" stroke="#22c55e" stroke-width="1.5">
+        <animate attributeName="opacity" values="1;0.8;1" dur="3s" repeatCount="indefinite"/>
+      </rect>
+      <text x="40" y="18" fill="#22c55e" font-family="monospace" font-size="9" text-anchor="middle">V: 0.98 ∠120°</text>
+      <text x="40" y="30" fill="#06b6d4" font-family="monospace" font-size="9" text-anchor="middle">I: 0.75 ∠90°</text>
+      <text x="40" y="40" fill="#94a3b8" font-family="monospace" font-size="8" text-anchor="middle">PMU 2</text>
+    </g>
+
+    <g transform="translate(0, 110)">
+      <rect x="5" y="0" width="70" height="45" rx="4" fill="#1e3a5f" stroke="#22c55e" stroke-width="1.5">
+        <animate attributeName="opacity" values="0.8;1;0.8" dur="3s" repeatCount="indefinite" begin="0.5s"/>
+      </rect>
+      <text x="40" y="18" fill="#22c55e" font-family="monospace" font-size="9" text-anchor="middle">V: 1.02 ∠-120°</text>
+      <text x="40" y="30" fill="#06b6d4" font-family="monospace" font-size="9" text-anchor="middle">I: 0.82 ∠-150°</text>
+      <text x="40" y="40" fill="#94a3b8" font-family="monospace" font-size="8" text-anchor="middle">PMU 3</text>
+    </g>
+
+    <g transform="translate(0, 165)">
+      <rect x="5" y="0" width="70" height="45" rx="4" fill="#1e3a5f" stroke="#22c55e" stroke-width="1.5">
+        <animate attributeName="opacity" values="1;0.8;1" dur="3s" repeatCount="indefinite" begin="0.5s"/>
+      </rect>
+      <text x="40" y="18" fill="#22c55e" font-family="monospace" font-size="9" text-anchor="middle">V: 0.99 ∠0°</text>
+      <text x="40" y="30" fill="#06b6d4" font-family="monospace" font-size="9" text-anchor="middle">I: 0.78 ∠-30°</text>
+      <text x="40" y="40" fill="#94a3b8" font-family="monospace" font-size="8" text-anchor="middle">PMU 4</text>
+    </g>
+  </g>
+
+  <!-- Animated data flow lines from PMUs to partitions -->
+  <g stroke="url(#phasorGradient)" stroke-width="2" fill="none">
+    <!-- PMU 1,2 to Partition 1 -->
+    <path d="M 120 135 Q 160 135 180 155">
+      <animate attributeName="stroke-dasharray" values="0,1000;100,1000" dur="2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 120 185 Q 160 185 180 175">
+      <animate attributeName="stroke-dasharray" values="0,1000;100,1000" dur="2s" repeatCount="indefinite" begin="0.2s"/>
+    </path>
+
+    <!-- PMU 3,4 to Partition 2 -->
+    <path d="M 120 245 Q 160 245 180 265">
+      <animate attributeName="stroke-dasharray" values="0,1000;100,1000" dur="2s" repeatCount="indefinite" begin="0.4s"/>
+    </path>
+    <path d="M 120 300 Q 160 300 180 285">
+      <animate attributeName="stroke-dasharray" values="0,1000;100,1000" dur="2s" repeatCount="indefinite" begin="0.6s"/>
+    </path>
+  </g>
+
+  <!-- Partitioned Quantum Circuits -->
+  <g transform="translate(180, 110)">
+    <text x="100" y="-10" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">Partitioned Quantum Circuits</text>
+
+    <!-- Partition 1 -->
+    <g transform="translate(0, 15)">
+      <rect x="0" y="0" width="200" height="90" rx="6" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5"/>
+      <text x="100" y="15" fill="#8b5cf6" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle">Partition 1 (PMU 1-2)</text>
+
+      <!-- Qubit lines -->
+      <g stroke="#475569" stroke-width="1">
+        <line x1="15" y1="35" x2="185" y2="35"/>
+        <line x1="15" y1="50" x2="185" y2="50"/>
+        <line x1="15" y1="65" x2="185" y2="65"/>
+        <line x1="15" y1="80" x2="185" y2="80"/>
+      </g>
+
+      <!-- Amplitude Encoding -->
+      <g>
+        <rect x="25" y="28" width="30" height="58" rx="3" fill="#06b6d4" opacity="0.3">
+          <animate attributeName="opacity" values="0.3;0.6;0.3" dur="2s" repeatCount="indefinite"/>
+        </rect>
+        <text x="40" y="60" fill="#06b6d4" font-family="monospace" font-size="8" text-anchor="middle">Enc</text>
+      </g>
+
+      <!-- RY Gates -->
+      <g>
+        <rect x="65" y="30" width="16" height="14" rx="2" fill="#8b5cf6">
+          <animate attributeName="fill-opacity" values="0.8;1;0.8" dur="1.5s" repeatCount="indefinite"/>
+        </rect>
+        <text x="73" y="40" fill="#fff" font-family="monospace" font-size="7" text-anchor="middle">RY</text>
+
+        <rect x="65" y="45" width="16" height="14" rx="2" fill="#8b5cf6">
+          <animate attributeName="fill-opacity" values="1;0.8;1" dur="1.5s" repeatCount="indefinite"/>
+        </rect>
+        <text x="73" y="55" fill="#fff" font-family="monospace" font-size="7" text-anchor="middle">RY</text>
+
+        <rect x="65" y="60" width="16" height="14" rx="2" fill="#8b5cf6">
+          <animate attributeName="fill-opacity" values="0.8;1;0.8" dur="1.5s" repeatCount="indefinite" begin="0.3s"/>
+        </rect>
+        <text x="73" y="70" fill="#fff" font-family="monospace" font-size="7" text-anchor="middle">RY</text>
+
+        <rect x="65" y="75" width="16" height="14" rx="2" fill="#8b5cf6">
+          <animate attributeName="fill-opacity" values="1;0.8;1" dur="1.5s" repeatCount="indefinite" begin="0.3s"/>
+        </rect>
+        <text x="73" y="85" fill="#fff" font-family="monospace" font-size="7" text-anchor="middle">RY</text>
+      </g>
+
+      <!-- CNOT Gates (entanglement) -->
+      <g fill="#06b6d4">
+        <circle cx="100" cy="35" r="5">
+          <animate attributeName="r" values="5;6;5" dur="1s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="100" cy="50" r="3" fill="none" stroke="#06b6d4" stroke-width="1.5"/>
+        <line x1="100" y1="35" x2="100" y2="50" stroke="#06b6d4" stroke-width="1.5"/>
+
+        <circle cx="115" cy="50" r="5">
+          <animate attributeName="r" values="5;6;5" dur="1s" repeatCount="indefinite" begin="0.25s"/>
+        </circle>
+        <circle cx="115" cy="65" r="3" fill="none" stroke="#06b6d4" stroke-width="1.5"/>
+        <line x1="115" y1="50" x2="115" y2="65" stroke="#06b6d4" stroke-width="1.5"/>
+
+        <circle cx="130" cy="65" r="5">
+          <animate attributeName="r" values="5;6;5" dur="1s" repeatCount="indefinite" begin="0.5s"/>
+        </circle>
+        <circle cx="130" cy="80" r="3" fill="none" stroke="#06b6d4" stroke-width="1.5"/>
+        <line x1="130" y1="65" x2="130" y2="80" stroke="#06b6d4" stroke-width="1.5"/>
+      </g>
+
+      <!-- RZ Gates -->
+      <g>
+        <rect x="145" y="30" width="16" height="14" rx="2" fill="#a855f7">
+          <animate attributeName="fill-opacity" values="0.8;1;0.8" dur="1.5s" repeatCount="indefinite" begin="0.5s"/>
+        </rect>
+        <text x="153" y="40" fill="#fff" font-family="monospace" font-size="7" text-anchor="middle">RZ</text>
+
+        <rect x="145" y="45" width="16" height="14" rx="2" fill="#a855f7">
+          <animate attributeName="fill-opacity" values="1;0.8;1" dur="1.5s" repeatCount="indefinite" begin="0.5s"/>
+        </rect>
+        <text x="153" y="55" fill="#fff" font-family="monospace" font-size="7" text-anchor="middle">RZ</text>
+
+        <rect x="145" y="60" width="16" height="14" rx="2" fill="#a855f7">
+          <animate attributeName="fill-opacity" values="0.8;1;0.8" dur="1.5s" repeatCount="indefinite" begin="0.8s"/>
+        </rect>
+        <text x="153" y="70" fill="#fff" font-family="monospace" font-size="7" text-anchor="middle">RZ</text>
+
+        <rect x="145" y="75" width="16" height="14" rx="2" fill="#a855f7">
+          <animate attributeName="fill-opacity" values="1;0.8;1" dur="1.5s" repeatCount="indefinite" begin="0.8s"/>
+        </rect>
+        <text x="153" y="85" fill="#fff" font-family="monospace" font-size="7" text-anchor="middle">RZ</text>
+      </g>
+
+      <!-- Measurement -->
+      <g transform="translate(168, 28)">
+        <rect x="0" y="0" width="14" height="58" rx="2" fill="#22c55e" opacity="0.3"/>
+        <text x="7" y="32" fill="#22c55e" font-family="monospace" font-size="7" text-anchor="middle" transform="rotate(-90 7 32)">Meas</text>
+      </g>
+    </g>
+
+    <!-- Partition 2 -->
+    <g transform="translate(0, 125)">
+      <rect x="0" y="0" width="200" height="90" rx="6" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5"/>
+      <text x="100" y="15" fill="#8b5cf6" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle">Partition 2 (PMU 3-4)</text>
+
+      <!-- Qubit lines -->
+      <g stroke="#475569" stroke-width="1">
+        <line x1="15" y1="35" x2="185" y2="35"/>
+        <line x1="15" y1="50" x2="185" y2="50"/>
+        <line x1="15" y1="65" x2="185" y2="65"/>
+        <line x1="15" y1="80" x2="185" y2="80"/>
+      </g>
+
+      <!-- Same gate structure with different animation timing -->
+      <g>
+        <rect x="25" y="28" width="30" height="58" rx="3" fill="#06b6d4" opacity="0.3">
+          <animate attributeName="opacity" values="0.3;0.6;0.3" dur="2s" repeatCount="indefinite" begin="0.5s"/>
+        </rect>
+        <text x="40" y="60" fill="#06b6d4" font-family="monospace" font-size="8" text-anchor="middle">Enc</text>
+      </g>
+
+      <g>
+        <rect x="65" y="30" width="16" height="14" rx="2" fill="#8b5cf6">
+          <animate attributeName="fill-opacity" values="0.8;1;0.8" dur="1.5s" repeatCount="indefinite" begin="1s"/>
+        </rect>
+        <text x="73" y="40" fill="#fff" font-family="monospace" font-size="7" text-anchor="middle">RY</text>
+
+        <rect x="65" y="45" width="16" height="14" rx="2" fill="#8b5cf6"/>
+        <text x="73" y="55" fill="#fff" font-family="monospace" font-size="7" text-anchor="middle">RY</text>
+
+        <rect x="65" y="60" width="16" height="14" rx="2" fill="#8b5cf6"/>
+        <text x="73" y="70" fill="#fff" font-family="monospace" font-size="7" text-anchor="middle">RY</text>
+
+        <rect x="65" y="75" width="16" height="14" rx="2" fill="#8b5cf6"/>
+        <text x="73" y="85" fill="#fff" font-family="monospace" font-size="7" text-anchor="middle">RY</text>
+      </g>
+
+      <g fill="#06b6d4">
+        <circle cx="100" cy="35" r="5"/>
+        <circle cx="100" cy="50" r="3" fill="none" stroke="#06b6d4" stroke-width="1.5"/>
+        <line x1="100" y1="35" x2="100" y2="50" stroke="#06b6d4" stroke-width="1.5"/>
+
+        <circle cx="115" cy="50" r="5"/>
+        <circle cx="115" cy="65" r="3" fill="none" stroke="#06b6d4" stroke-width="1.5"/>
+        <line x1="115" y1="50" x2="115" y2="65" stroke="#06b6d4" stroke-width="1.5"/>
+
+        <circle cx="130" cy="65" r="5"/>
+        <circle cx="130" cy="80" r="3" fill="none" stroke="#06b6d4" stroke-width="1.5"/>
+        <line x1="130" y1="65" x2="130" y2="80" stroke="#06b6d4" stroke-width="1.5"/>
+      </g>
+
+      <g>
+        <rect x="145" y="30" width="16" height="14" rx="2" fill="#a855f7"/>
+        <text x="153" y="40" fill="#fff" font-family="monospace" font-size="7" text-anchor="middle">RZ</text>
+
+        <rect x="145" y="45" width="16" height="14" rx="2" fill="#a855f7"/>
+        <text x="153" y="55" fill="#fff" font-family="monospace" font-size="7" text-anchor="middle">RZ</text>
+
+        <rect x="145" y="60" width="16" height="14" rx="2" fill="#a855f7"/>
+        <text x="153" y="70" fill="#fff" font-family="monospace" font-size="7" text-anchor="middle">RZ</text>
+
+        <rect x="145" y="75" width="16" height="14" rx="2" fill="#a855f7"/>
+        <text x="153" y="85" fill="#fff" font-family="monospace" font-size="7" text-anchor="middle">RZ</text>
+      </g>
+
+      <g transform="translate(168, 28)">
+        <rect x="0" y="0" width="14" height="58" rx="2" fill="#22c55e" opacity="0.3"/>
+        <text x="7" y="32" fill="#22c55e" font-family="monospace" font-size="7" text-anchor="middle" transform="rotate(-90 7 32)">Meas</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Flow to concatenation -->
+  <g stroke="url(#quantumGradient)" stroke-width="2" fill="none">
+    <path d="M 385 170 Q 440 170 460 195">
+      <animate attributeName="stroke-dasharray" values="0,1000;80,1000" dur="2s" repeatCount="indefinite" begin="1s"/>
+    </path>
+    <path d="M 385 280 Q 440 280 460 245">
+      <animate attributeName="stroke-dasharray" values="0,1000;80,1000" dur="2s" repeatCount="indefinite" begin="1.2s"/>
+    </path>
+  </g>
+
+  <!-- Feature Concatenation -->
+  <g transform="translate(460, 185)">
+    <rect x="0" y="0" width="70" height="70" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5">
+      <animate attributeName="stroke-opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
+    </rect>
+    <text x="35" y="20" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="9" text-anchor="middle">Concatenate</text>
+    <text x="35" y="35" fill="#94a3b8" font-family="monospace" font-size="8" text-anchor="middle">h = [h1, h2]</text>
+
+    <!-- Feature bars animation -->
+    <g transform="translate(10, 42)">
+      <rect x="0" y="0" width="8" height="20" rx="1" fill="#8b5cf6">
+        <animate attributeName="height" values="10;20;10" dur="1.5s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="12" y="5" width="8" height="15" rx="1" fill="#06b6d4">
+        <animate attributeName="height" values="15;10;15" dur="1.5s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="24" y="2" width="8" height="18" rx="1" fill="#8b5cf6">
+        <animate attributeName="height" values="18;12;18" dur="1.5s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="36" y="8" width="8" height="12" rx="1" fill="#06b6d4">
+        <animate attributeName="height" values="12;18;12" dur="1.5s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+  </g>
+
+  <!-- Flow to classifier -->
+  <g stroke="url(#classifierGradient)" stroke-width="2" fill="none">
+    <path d="M 535 220 L 580 220">
+      <animate attributeName="stroke-dasharray" values="0,1000;50,1000" dur="2s" repeatCount="indefinite" begin="1.5s"/>
+    </path>
+  </g>
+
+  <!-- Classical Head (FC Layers) -->
+  <g transform="translate(580, 145)">
+    <text x="55" y="-5" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">Classical Head</text>
+
+    <rect x="0" y="5" width="110" height="140" rx="6" fill="#1e293b" stroke="#ef4444" stroke-width="1.5"/>
+
+    <!-- Neural network visualization -->
+    <g transform="translate(15, 25)">
+      <!-- Input layer -->
+      <g fill="#f59e0b">
+        <circle cx="10" cy="15" r="6">
+          <animate attributeName="r" values="6;7;6" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="10" cy="35" r="6">
+          <animate attributeName="r" values="6;7;6" dur="2s" repeatCount="indefinite" begin="0.2s"/>
+        </circle>
+        <circle cx="10" cy="55" r="6">
+          <animate attributeName="r" values="6;7;6" dur="2s" repeatCount="indefinite" begin="0.4s"/>
+        </circle>
+        <circle cx="10" cy="75" r="6">
+          <animate attributeName="r" values="6;7;6" dur="2s" repeatCount="indefinite" begin="0.6s"/>
+        </circle>
+        <circle cx="10" cy="95" r="6">
+          <animate attributeName="r" values="6;7;6" dur="2s" repeatCount="indefinite" begin="0.8s"/>
+        </circle>
+      </g>
+
+      <!-- Hidden layer -->
+      <g fill="#8b5cf6">
+        <circle cx="45" cy="25" r="6"/>
+        <circle cx="45" cy="50" r="6"/>
+        <circle cx="45" cy="75" r="6"/>
+      </g>
+
+      <!-- Output layer -->
+      <g fill="#ef4444">
+        <circle cx="80" cy="30" r="6">
+          <animate attributeName="fill-opacity" values="0.5;1;0.5" dur="3s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="80" cy="55" r="6">
+          <animate attributeName="fill-opacity" values="1;0.5;1" dur="3s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="80" cy="80" r="6">
+          <animate attributeName="fill-opacity" values="0.5;1;0.5" dur="3s" repeatCount="indefinite" begin="1s"/>
+        </circle>
+      </g>
+
+      <!-- Connections -->
+      <g stroke="#475569" stroke-width="0.5" opacity="0.5">
+        <!-- Input to hidden -->
+        <line x1="16" y1="15" x2="39" y2="25"/>
+        <line x1="16" y1="15" x2="39" y2="50"/>
+        <line x1="16" y1="35" x2="39" y2="25"/>
+        <line x1="16" y1="35" x2="39" y2="50"/>
+        <line x1="16" y1="35" x2="39" y2="75"/>
+        <line x1="16" y1="55" x2="39" y2="50"/>
+        <line x1="16" y1="55" x2="39" y2="75"/>
+        <line x1="16" y1="75" x2="39" y2="50"/>
+        <line x1="16" y1="75" x2="39" y2="75"/>
+        <line x1="16" y1="95" x2="39" y2="75"/>
+        <!-- Hidden to output -->
+        <line x1="51" y1="25" x2="74" y2="30"/>
+        <line x1="51" y1="25" x2="74" y2="55"/>
+        <line x1="51" y1="50" x2="74" y2="30"/>
+        <line x1="51" y1="50" x2="74" y2="55"/>
+        <line x1="51" y1="50" x2="74" y2="80"/>
+        <line x1="51" y1="75" x2="74" y2="55"/>
+        <line x1="51" y1="75" x2="74" y2="80"/>
+      </g>
+    </g>
+
+    <text x="55" y="135" fill="#94a3b8" font-family="monospace" font-size="8" text-anchor="middle">FC + ReLU + Softmax</text>
+  </g>
+
+  <!-- Output -->
+  <g transform="translate(710, 145)">
+    <path d="M 0 75 L 40 75" stroke="url(#classifierGradient)" stroke-width="2" fill="none">
+      <animate attributeName="stroke-dasharray" values="0,1000;50,1000" dur="2s" repeatCount="indefinite" begin="2s"/>
+    </path>
+
+    <g transform="translate(50, 0)">
+      <text x="85" y="-5" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">Classification</text>
+
+      <rect x="0" y="5" width="170" height="140" rx="6" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+
+      <!-- Class bars with animation -->
+      <g transform="translate(15, 25)">
+        <text x="0" y="10" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">Normal</text>
+        <rect x="55" y="2" width="95" height="12" rx="2" fill="#22c55e" opacity="0.9">
+          <animate attributeName="width" values="60;95;60" dur="4s" repeatCount="indefinite"/>
+        </rect>
+
+        <text x="0" y="30" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">Fault</text>
+        <rect x="55" y="22" width="25" height="12" rx="2" fill="#f59e0b" opacity="0.7">
+          <animate attributeName="width" values="25;40;25" dur="4s" repeatCount="indefinite"/>
+        </rect>
+
+        <text x="0" y="50" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">Maint.</text>
+        <rect x="55" y="42" width="15" height="12" rx="2" fill="#06b6d4" opacity="0.6">
+          <animate attributeName="width" values="15;20;15" dur="4s" repeatCount="indefinite"/>
+        </rect>
+
+        <text x="0" y="70" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">Trip Atk</text>
+        <rect x="55" y="62" width="10" height="12" rx="2" fill="#ef4444" opacity="0.5">
+          <animate attributeName="width" values="10;18;10" dur="4s" repeatCount="indefinite"/>
+        </rect>
+
+        <text x="0" y="90" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">Relay Atk</text>
+        <rect x="55" y="82" width="8" height="12" rx="2" fill="#a855f7" opacity="0.4">
+          <animate attributeName="width" values="8;12;8" dur="4s" repeatCount="indefinite"/>
+        </rect>
+
+        <text x="0" y="110" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">Data Inj</text>
+        <rect x="55" y="102" width="5" height="12" rx="2" fill="#ec4899" opacity="0.3">
+          <animate attributeName="width" values="5;10;5" dur="4s" repeatCount="indefinite"/>
+        </rect>
+      </g>
+    </g>
+  </g>
+
+  <!-- Robustness Badge -->
+  <g transform="translate(830, 320)">
+    <rect x="0" y="0" width="150" height="55" rx="8" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="75" y="18" fill="#8b5cf6" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle" font-weight="600">R-QUPID</text>
+    <text x="75" y="32" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="8" text-anchor="middle">Quantum Noise +</text>
+    <text x="75" y="44" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="8" text-anchor="middle">Differential Privacy</text>
+
+    <!-- Shield icon -->
+    <g transform="translate(120, 15)">
+      <path d="M12 2 L22 7 L22 12 C22 18 18 22 12 24 C6 22 2 18 2 12 L2 7 L12 2" fill="none" stroke="#22c55e" stroke-width="1.5" transform="scale(0.8)">
+        <animate attributeName="stroke-opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
+      </path>
+      <path d="M8 12 L11 15 L16 10" fill="none" stroke="#22c55e" stroke-width="1.5" transform="scale(0.8)"/>
+    </g>
+  </g>
+
+  <!-- Footer info -->
+  <text x="500" y="380" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="10">
+    Complex phasor encoding | Partitioned quantum circuits | Certified adversarial robustness
+  </text>
+</svg>
